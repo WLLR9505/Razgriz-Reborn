@@ -1,9 +1,20 @@
 # Razgriz Reborn
 
-**Version 1.0.1** · AC5 Recomp V3.2 · Windows x64
+**Experimental 011 · Based on 1.0.1** · AC5 Recomp V3.2 · Windows x64
 Created by **WLLR9505 a.k.a. Blaze_ZER09**
 
 Razgriz Reborn is a Lua mod for *Ace Combat 5: The Unsung War*. Choose two special weapons for Blaze, find aircraft that carry both, and switch weapons in flight. Boresight helps you pick a target near the center of the screen, and a target health bar shows how much damage it has taken.
+
+## Experimental wingmen
+
+This playtest build includes the complete 1.0.1 loadout and targeting features plus more aggressive wingmen and a squad information panel. Back up your saves before testing.
+
+- All three wingmen start at skill 100. They can use special weapons autonomously and fire standard missiles in pairs when conditions allow.
+- In a mission with wingmen, hold **D-pad Down** for about half a second at 60 Hz, then release. Tap Down again to close the panel. With the panel closed, a short tap still issues **Cover**.
+- Each row shows a callsign, special weapon, remaining special ammunition, squad order and kill count. Two dashes mean ammunition data is unavailable.
+- The panel is read-only. Orders apply to the squad and the right stick remains available for the camera.
+
+The title screen shows the base version. Check `last-play.log` for `[RR-WING] ready` to verify the experimental modules loaded. To return to the stable version, close the game and replace the entire mod folder with the one from [release/github](https://github.com/WLLR9505/Razgriz-Reborn/tree/release/github).
 
 ## Installation
 
@@ -12,7 +23,7 @@ You need AC5 Recomp V3.2 with the ABI 3 mod loader and your own US game disc ima
 1. Close the game and back up your saves. If upgrading, also back up any changes to `config/weapons.lua`.
 2. Move any previous copy of Razgriz Reborn outside the game's `mods` folder.
 3. Copy `mods/razgriz_reborn` from this repository into the game's `mods` folder. Check that `mods/razgriz_reborn/mod.toml` sits alongside `script.lua`.
-4. Start the game as usual. Look for **RAZGRIZ REBORN v1.0.1** at the bottom right of the title screen. You can also check `last-play.log` for `[Razgriz Reborn] 1.0.1`.
+4. Start the game as usual. Look for **RAZGRIZ REBORN v1.0.1** at the bottom right of the title screen. You can also check `last-play.log` for `[Razgriz Reborn] Experimental 011`.
 
 To disable the mod, close the game, set `enabled = false` in `mod.toml` and restart. To uninstall, remove only the `mods/razgriz_reborn` folder.
 

@@ -1,4 +1,4 @@
-ac5.log("[Razgriz Reborn] 1.0.1 | WLLR9505 a.k.a. Blaze_ZER09")
+ac5.log("[Razgriz Reborn] Experimental 011 | 1.0.1 | WLLR9505 a.k.a. Blaze_ZER09")
 local r,h,w = ac5.read8, ac5.read16, ac5.read32
 local call, put = ac5.call_guest, ac5.write8
 local SAAM = 15
@@ -227,3 +227,10 @@ ac5.on_input(function(pads)
     else pad.buttons=pad.buttons | mask end
 end)
 ac5.log("[RR] dual special weapons ready")
+
+local wingOK,wingError=pcall(function()
+    require("lib.wingmen.panel")
+    require("lib.wingmen.autonomy")
+    require("lib.wingmen.missiles")
+end)
+ac5.log(wingOK and "[RR-WING] ready" or "[RR-WING] error "..tostring(wingError))

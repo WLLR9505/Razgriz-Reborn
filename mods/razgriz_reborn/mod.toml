@@ -1,5 +1,5 @@
 name = "Razgriz Reborn"
-version = "1.0.1"
+version = "1.0.1-experimental.11"
 author = "WLLR9505 a.k.a. Blaze_ZER09"
 enabled = true
 native = false
@@ -15,3 +15,10 @@ saam = "1"
 saam_ammo = "10"
 hold_fields = "24"
 extra_hud = "1"
+
+wingman_orders = "1"
+wingman_pairs = "1"
+wingman_tls = "1"
+wingman_skill_1 = "100"
+wingman_skill_2 = "100"
+wingman_skill_3 = "100"
