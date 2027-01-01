@@ -1,4 +1,4 @@
-ac5.log("[Razgriz Reborn] 1.0.1 | WLLR9505 a.k.a. Blaze_ZER09")
+ac5.log("[Razgriz Reborn] 1.0.2 | WLLR9505 a.k.a. Blaze_ZER09")
 local r,h,w = ac5.read8, ac5.read16, ac5.read32
 local call, put = ac5.call_guest, ac5.write8
 local SAAM = 15
@@ -105,6 +105,7 @@ local function setup(p,config,manager)
     return state
 end
 
+local transition=require("lib.transition")
 local function swap(c,initial)
     local p,cfg=s.p,s.cfg
     local other=initial and 1 or 3-s.slot
@@ -120,6 +121,7 @@ local function swap(c,initial)
         return
     end
     if not initial then save(p,s.slots[s.slot]) end
+    if initial and flight then s.stock=r(p+0x1b28) end
     changing=true
     call(c,0x1269c8,p+0xa80,id)
     call(c,0x145928,p+0x1230,id,r(cfg+0x14),r(cfg+0x13),r(p+0xa8a),r(p+0xa8b),assets)
@@ -132,6 +134,7 @@ local function swap(c,initial)
         local lock=p+0x1990
         call(c,0x1706e0,lock)
         call(c,0x1705d0,lock,math.min(dst.ammo,r(p+0xa8b)))
+        transition.range(p)
         call(c,0x1705f0,lock,r(p+0xa88)&1)
         call(c,0x170630,lock,(r(p+0xa88)>>1)&1)
     end
@@ -158,6 +161,7 @@ local function control(c)
         if s.pending~=false or r(p+0xa89)~=s.slots[1].id then reset() return end
     end
     if r(cfg+17)~=s.id or r(p+0xa89)~=s.slots[s.slot].id then reset() return end
+    transition.resume(s)
     s.seen=fields
     local idle=s.slots[3-s.slot]
     if not idle then inControl=p return end
@@ -176,6 +180,15 @@ local installed,ready=pcall(salvo.install,function()
 end)
 ac5.log(installed and ready and "[RR-SALVO] ready" or "[RR-SALVO] unavailable")
 
+if w(0x307c80)==0x27bdff70 and w(0x3080c8)==0x0c0be8d0 then
+    ac5.hook_before(0x307c80,function(c)
+        if s and inControl==s.p and s.slots[s.slot].id==16
+            and ac5.reg(c,4)==w(s.manager+0x16b48+16*4) then
+            ac5.log(("[RR] SP%d native QAAM launch"):format(s.slot))
+        end
+    end)
+end
+
 local frame
 assert(ac5.hook_after(0x1a3120,function(c)
     if frame and ac5.reg(c,29)==frame.sp then
@@ -189,6 +202,10 @@ assert(ac5.hook_before(0x1a3120,function(c)
     if not frame and ptr(sp,4) and w(sp)==s.id and r(s.p+0x1b26)==1 then
         frame={sp=sp,id=s.id,weapon=s.slots[s.slot].id}
         ac5.write32(sp,frame.weapon)
+        if s.lastLaunch~=frame.weapon then
+            s.lastLaunch=frame.weapon
+            ac5.log(("[RR] SP%d launch id=%d"):format(s.slot,w(sp)))
+        end
     end
 end))
 assert(ac5.hook_after(controlAddress,function()
@@ -199,6 +216,7 @@ assert(ac5.hook_after(controlAddress,function()
         end
         local ammo=r(s.p+0x1b28)
         local slot=s.slots[s.slot]
+        if ammo~=slot.ammo then s.stock=nil end
         slot.ammo=ammo
     end
     inControl=nil
