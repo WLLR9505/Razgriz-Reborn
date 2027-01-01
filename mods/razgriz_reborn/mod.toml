@@ -1,0 +1,17 @@
+name = "Razgriz Reborn"
+version = "1.0.1"
+author = "WLLR9505 a.k.a. Blaze_ZER09"
+enabled = true
+native = false
+abi = 3
+game = "SLUS-20851"
+
+[config]
+title_version = "1.0.1"
+weapon_filter = "1"
+target_health = "1"
+hangar = "1"
+saam = "1"
+saam_ammo = "10"
+hold_fields = "24"
+extra_hud = "1"
