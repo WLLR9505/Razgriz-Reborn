@@ -7,7 +7,7 @@ abi = 3
 game = "SLUS-20851"
 
 [config]
-title_version = "1.0.1"
+title_version = "1.0.1-rc"
 weapon_filter = "1"
 target_health = "1"
 hangar = "1"
