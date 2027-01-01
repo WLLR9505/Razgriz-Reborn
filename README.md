@@ -1,6 +1,6 @@
 # Razgriz Reborn
 
-**Version 1.0.2** · AC5 Recomp V3.2 · Windows x64
+**Version 1.0.3** · AC5 Recomp V3.2 · Windows x64
 Created by **WLLR9505 a.k.a. Blaze_ZER09**
 
 Razgriz Reborn is a Lua mod for *Ace Combat 5: The Unsung War*. Choose two special weapons for Blaze, find aircraft that carry both, and switch weapons in flight. Boresight helps you pick a target near the center of the screen, and a target health bar shows how much damage it has taken.
@@ -12,7 +12,7 @@ You need AC5 Recomp V3.2 with the ABI 3 mod loader and your own US game disc ima
 1. Close the game and back up your saves. If upgrading, also back up any changes to `config/weapons.lua`.
 2. Move any previous copy of Razgriz Reborn outside the game's `mods` folder.
 3. Copy `mods/razgriz_reborn` from this repository into the game's `mods` folder. Check that `mods/razgriz_reborn/mod.toml` sits alongside `script.lua`.
-4. Start the game as usual. Look for **RAZGRIZ REBORN v1.0.2** at the bottom right of the title screen. You can also check `last-play.log` for `[Razgriz Reborn] 1.0.2`.
+4. Start the game as usual. Look for **RAZGRIZ REBORN v1.0.3** at the bottom right of the title screen. You can also check `last-play.log` for `[Razgriz Reborn] 1.0.3`.
 
 To disable the mod, close the game, set `enabled = false` in `mod.toml` and restart. To uninstall, remove only the `mods/razgriz_reborn` folder.
 
@@ -73,7 +73,7 @@ Values come from the original US game data. External balance changes are not ref
 
 Tap **Select** to cycle through standard missiles, SP1 and SP2. The extended HUD shows the equipped specials and their ammunition. Each slot keeps its own ammo and reload state.
 
-The mod adjusts launch positions for XLAA, XMAA and XAGM on aircraft with fewer launch points than supported targets. For a four-missile salvo, wait for four distinct locks, enough ammunition and a full reload. The mod also loads missing projectile models for both slots from your local disc image.
+When an aircraft has fewer launch points than the selected special weapon needs, the mod reuses available positions in either slot. For example, the Tornado GR.1 can now have two LASMs ready while BDSP still has one. For a four-missile salvo, wait for four distinct locks, enough ammunition and a full reload. The mod also loads missing projectile models for both slots from your local disc image.
 
 Click **L3** to toggle **Boresight**. Aim the circle at the target you want to select. The **health bar** follows the selected target. When a damage estimate is available, a red marker indicates the predicted health remaining after a hit.
 

@@ -1,4 +1,4 @@
-ac5.log("[Razgriz Reborn] 1.0.2 | WLLR9505 a.k.a. Blaze_ZER09")
+ac5.log("[Razgriz Reborn] 1.0.3 | WLLR9505 a.k.a. Blaze_ZER09")
 local r,h,w = ac5.read8, ac5.read16, ac5.read32
 local call, put = ac5.call_guest, ac5.write8
 local SAAM = 15
