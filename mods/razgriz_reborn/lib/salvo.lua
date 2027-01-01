@@ -7,8 +7,8 @@ local function data(p,n)
     return p>=0x100000 and p%4==0 and p+n<=0x2000000
 end
 local function capacity(model)
-    local last=half(model+0x4c)
-    if half(model+0x48)<0x44 or last<0x44 or last>0x50 then return end
+    local bound,last=half(model+0x48),half(model+0x4c)
+    if bound<0x44 or last<0x44 or last>0x50 then return end
     local counts,indices=word(model+0x58),word(model+0x5c)
     local bytes=4*(last-0x40)
     if not data(counts,bytes) or not data(indices,bytes) then return end
@@ -24,7 +24,7 @@ local function capacity(model)
             n=n+1
         end
     end
-    if n==1 or n==2 or n==4 then return n end
+    if (n==1 or n==2 or n==4) and bound>=0x43+n then return n,bound end
 end
 
 local queries={[0x129090]=true,[0x1290a0]=true,[0x1290b4]=true,
@@ -32,7 +32,10 @@ local queries={[0x129090]=true,[0x1290a0]=true,[0x1290b4]=true,
 local current
 function M.install(player)
     for addr,expected in pairs({
-        [0x1ead78]=0x94820048,[0x1eadd0]=0x8c830058,
+        [0x1ead78]=0x94820048,[0x1ead7c]=0x00a2102b,
+        [0x1ead80]=0x10400021,[0x1ead84]=0,
+        [0x1eae08]=0x03e00008,[0x1eae0c]=0x0000102d,
+        [0x1eadd0]=0x8c830058,
         [0x1eb148]=0x27bdffc0,[0x1eb170]=0x0c07abaa,
         [0x1eaf18]=0x8ce20058,[0x129080]=0x26560110,
         [0x129174]=0x021e102a,[0x129178]=0x0062f00b,
@@ -64,14 +67,20 @@ function M.install(player)
             if not s or model~=s.p+0x110 or reg(c,18)~=s.p or reg(c,5)~=0x43 then return end
             local id=s.slots[s.slot].id
             local limit=stations[id]
-            if not limit or limit==1 or read(s.p+0x1b26)~=1 or read(s.p+0xa89)~=id
-                or read(s.p+0xa8a)~=limit or read(s.p+0x1b2b)>=limit then return end
-            local n=capacity(model)
-            if not n or n>=limit then return end
-            current={state=s,p=s.p,id=id,model=model,n=n,limit=limit,
+            if not limit or read(s.p+0x1b26)~=1 or read(s.p+0xa89)~=id
+                or read(s.p+0xa8a)~=limit or read(s.p+0x1b2b)>3 then return end
+            local n,bound=capacity(model)
+            if not n or n==limit then return end
+            current={state=s,p=s.p,id=id,model=model,n=n,limit=limit,bound=bound,
                 ammo=read(s.p+0x1b28),positions=0}
         end
-        if matches(c,model) then remap(c,5) end
+        if not matches(c,model) then return end
+        local logical=reg(c,5)-0x43
+        if logical>=current.limit and logical<current.n then
+            ac5.set_reg(c,5,current.bound)
+        else
+            remap(c,5)
+        end
     end
     local function position(c)
         if not active or reg(c,31)~=0x129270 or reg(c,7)~=0 or not matches(c,reg(c,5)) then return end
