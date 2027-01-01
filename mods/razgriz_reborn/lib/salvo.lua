@@ -1,9 +1,7 @@
 local M={}
 local read,half,word,reg=ac5.read8,ac5.read16,ac5.read32,ac5.reg
 local active=false
-local function multi(id)
-    return id==12 or id==13 or id==14
-end
+local stations=require("lib.hud_counts")
 
 local function data(p,n)
     return p>=0x100000 and p%4==0 and p+n<=0x2000000
@@ -52,7 +50,7 @@ function M.install(player)
     end
     local function remap(c,arg)
         local logical=reg(c,arg)-0x43
-        if logical<0 or logical>3 or not current.n or logical<current.n then return end
+        if logical<0 or logical>=current.limit or logical<current.n then return end
         ac5.set_reg(c,arg,0x43+logical%current.n)
     end
     local function query(c)
@@ -65,9 +63,12 @@ function M.install(player)
             local s=player()
             if not s or model~=s.p+0x110 or reg(c,18)~=s.p or reg(c,5)~=0x43 then return end
             local id=s.slots[s.slot].id
-            if not multi(id) or read(s.p+0x1b26)~=1 or read(s.p+0xa89)~=id
-                or read(s.p+0xa8b)~=4 or read(s.p+0x1b2b)>3 then return end
-            current={state=s,p=s.p,id=id,model=model,n=capacity(model),
+            local limit=stations[id]
+            if not limit or limit==1 or read(s.p+0x1b26)~=1 or read(s.p+0xa89)~=id
+                or read(s.p+0xa8a)~=limit or read(s.p+0x1b2b)>=limit then return end
+            local n=capacity(model)
+            if not n or n>=limit then return end
+            current={state=s,p=s.p,id=id,model=model,n=n,limit=limit,
                 ammo=read(s.p+0x1b28),positions=0}
         end
         if matches(c,model) then remap(c,5) end
@@ -86,8 +87,8 @@ function M.finish(s)
     local shot=current
     current=nil
     if shot and shot.state==s and shot.positions>0 then
-        ac5.log(("[RR-SALVO] id=%d points=%s positions=%d ammo=%d->%d"):format(
-            shot.id,tostring(shot.n or "unverified"),shot.positions,shot.ammo,read(shot.p+0x1b28)))
+        ac5.log(("[RR-SALVO] id=%d points=%d logical=%d positions=%d ammo=%d->%d"):format(
+            shot.id,shot.n,shot.limit,shot.positions,shot.ammo,read(shot.p+0x1b28)))
     end
 end
 return M

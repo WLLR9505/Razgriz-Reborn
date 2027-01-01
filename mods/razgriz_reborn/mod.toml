@@ -1,5 +1,5 @@
 name = "Razgriz Reborn"
-version = "1.0.2-r.c"
+version = "1.0.3-r.c"
 author = "WLLR9505 a.k.a. Blaze_ZER09"
 enabled = true
 native = false
@@ -7,7 +7,7 @@ abi = 3
 game = "SLUS-20851"
 
 [config]
-title_version = "1.0.2-r.c"
+title_version = "1.0.3-r.c"
 weapon_filter = "1"
 target_health = "1"
 hangar = "1"
